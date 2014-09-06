@@ -1,5 +1,3 @@
-# MRIdb Reference Guide
-
 ## Overview
 
 The MRIdb system is composed of two components: an pre-configured instance of the open-source [DCM4CHEE](http://www.dcm4che.org/confluence/display/ee2/Home) DICOM server and a bespoke web application, henceforth referred to as MRIdb, which provides a user-friendly interface for searching and viewing imported images. Both are written in Java, though MRIdb depends on some native tools and libraries in order to perform image format conversion.
