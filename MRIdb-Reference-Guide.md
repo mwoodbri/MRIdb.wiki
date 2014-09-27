@@ -157,7 +157,10 @@ MRIdb binaries and the required dependencies package are also available from the
 
 This should be performed with caution:
 
-`sudo /opt/mridb/bin/upgrade.sh`
+1. Retrieve the latest `.tar.bz2` file from https://github.com/mwoodbri/MRIdb/releases/latest
+1. `service mridb stop`
+1. `tar xf mridb-xxx.tar.bz2 -C /opt`
+1. `service mridb start`
 
 Note that this will interrupt any batch exports or audits that are in progress.
 
