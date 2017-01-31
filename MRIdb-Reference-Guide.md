@@ -145,7 +145,7 @@ Port 11112 is sensitive as it allows unrestricted DICOM query access to the enti
 
 ## Installation
 
-An [install script](https://dl.dropbox.com/s/yc3qpvksq3gsg7r/install-mridb.sh) is available, which can be run on a clean installation of CentOS 6. It automatically downloads and install MRIdb and its prerequisites. Reboot the system to finalise installation. MRIdb will be started automatically.
+An [install script](https://gist.github.com/mwoodbri/8418f5b314ed097740b1bda8d9febe6f) is available, which can be run on a clean installation of CentOS 6. It automatically downloads and install MRIdb and its prerequisites. Reboot the system to finalise installation. MRIdb will be started automatically.
 
 **Important**: the standalone installation uses the standard ports for HTTP and SSH i.e. the MRIdb interface is available on port 80 (rather than 9000) and ssh is on port 22 (rather than 2222). The DICOM and WADO ports remain unchanged (11112 and 8080 respectively).
 
