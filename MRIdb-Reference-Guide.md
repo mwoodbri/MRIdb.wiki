@@ -14,7 +14,7 @@ A virtual appliance in OVF format (generated using VirtualBox 4.3.6) is availabl
 
  1. Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
  2. [Download](http://cisbic.bioinformatics.ic.ac.uk/guardian?url=http://cisbic.bioinformatics.ic.ac.uk/files/mridb/MRIdb.ova) and [import](https://www.virtualbox.org/manual/ch01.html#ovf) the MRIdb VM
- 3. [Download](http://nrg.wustl.edu/1.4/sample1.zip) and send some images using a DICOM storage SCU
+ 3. [Download](http://nrg.wustl.edu/projects/DICOM/sample1.zip) and send some images using a DICOM storage SCU
  e.g. `dcm4che-2.0.28/bin/dcmsnd DCM4CHEE@localhost:11112 sample1`
  5. Access the web interface at <http://localhost:9000> as user “mri1”, password “mri1”
 
