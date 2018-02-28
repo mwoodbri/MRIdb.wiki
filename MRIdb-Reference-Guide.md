@@ -25,11 +25,11 @@ The mri1 user is an administrator and can create other users.
 A standalone (non-virtualised) MRIdb setup is recommended for production use (see 'Installation' below).
 
 ## Components
-MRIdb has been tested on Red Hat Enterprise Linux (CentOS) 6 using Java 7. A full list of runtime dependencies is listed in the ‘Installation’ section below.
+MRIdb has been developed for Enterprise Linux (CentOS) 6. A full list of runtime dependencies is listed in the ‘Installation’ section below.
 
 The infrastructure components required and provided by MRIdb are:
 
- - A Linux server (tested using CentOS 6)
+ - A Linux server (extensively tested using CentOS 6, lightly tested using CentOS 7)
  - An LDAP server (optional, tested using Active Directory)
  - A storage system (e.g. a NAS mounted over NFS)
  - A PostgreSQL server (tested using 8.4)
@@ -145,7 +145,7 @@ Port 11112 is sensitive as it allows unrestricted DICOM query access to the enti
 
 ## Installation
 
-An [install script](https://gist.github.com/mwoodbri/8418f5b314ed097740b1bda8d9febe6f) is available, which can be run on a clean installation of CentOS 6. It automatically downloads and install MRIdb and its prerequisites. Reboot the system to finalise installation. MRIdb will be started automatically.
+An install script ([EL6](https://gist.github.com/mwoodbri/8418f5b314ed097740b1bda8d9febe6f), [EL7](https://gist.github.com/mwoodbri/38e0f2c32826156985b165a2d56831ba)) is available, which can be run on a clean installation of CentOS. It automatically downloads and install MRIdb and its prerequisites. Reboot the system to finalise installation. MRIdb will be started automatically.
 
 **Important**: the standalone installation uses the standard ports for HTTP and SSH i.e. the MRIdb interface is available on port 80 (rather than 9000) and ssh is on port 22 (rather than 2222). The DICOM and WADO ports remain unchanged (11112 and 8080 respectively).
 
