@@ -47,30 +47,30 @@ Note that dcm4chee interfaces directly with the storage system, and therefore mu
 
 ### OS
 
- - Ports 80, 8080 and 11112 opened (iptables)
+- Ports 80, 8080 and 11112 opened (iptables)
 
 ### PostgreSQL
 
- - /etc/sysconfig/pgsql/postgresql
-  - PGDATA - directory used for table storage
+- `/etc/sysconfig/pgsql/postgresql` (EL6), `/etc/systemd/system/postgresql.service` (EL7)
+  - `PGDATA` - directory used for table storage
 
 ### DCM4CHEE
 
- - /etc/sysconfig/dcm4chee
+- `/etc/sysconfig/dcm4chee`
   - JBoss user name and installation directory
   - Admin credentials (JBOSS_ADMIN_USER and JBOSS_ADMIN_PASSWORD)
- - $DCM4CHEE_HOME/server/default/deploy/pacs-postgres-ds.xml
+- `$DCM4CHEE_HOME/server/default/deploy/pacs-postgres-ds.xml`
   - PostgreSQL connection details
- - /opt/dcm4chee/server/default/archive symlink
+- `/opt/dcm4chee/server/default/archive` symlink
   - DICOM storage location
 
 ### MRIdb
 
- - /opt/mridb/conf/application.conf
+- `/opt/mridb/conf/application.conf`
   - DCM4CHEE and database host settings
- - /opt/mridb/conf/application-site.conf
+- `/opt/mridb/conf/application-site.conf`
   - LDAP host setting, exception reporting email address
- - /opt/mridb/conf/log4j-prod.properties
+- `/opt/mridb/conf/log4j-prod.properties`
   - Logging properties
 
 ## Operation
@@ -79,39 +79,39 @@ Firstly ssh into the mridb server, then use the relevant command below.
 
 ### DCM4CHEE
 
- - `sudo service dcm4chee {start|stop|restart}`
- - To kill forcefully (may be necessary if an OutOfMemoryError occurs when using the dcm4chee web interface):
+- `sudo service dcm4chee {start|stop|restart}`
+- To kill forcefully (may be necessary if an OutOfMemoryError occurs when using the dcm4chee web interface):
   - `sudo pkill -9 -f dcm4chee`
 
 ### MRIdb
 
- - Normal operation:
+- Normal operation:
   - `sudo service mridb {start|stop|restart}`
- - To kill forcefully:
+- To kill forcefully:
   - `sudo pkill -f play.server.Server ; rm /var/lock/subsys/mridb`
 
 ## Logs
 
 ### DCM4CHEE
 
- - $DCM4CHEE_HOME/server/default/log/server.log
+- `$DCM4CHEE_HOME/server/default/log/server.log`
 
 ### MRIdb
 
- - /opt/mridb/logs/mridb.log
- - Any exceptions that occur during operation are emailed to the address (if any) configured in /opt/mridb/conf/application-site.conf
+- `/opt/mridb/logs/mridb.log`
+- Any exceptions that occur during operation are emailed to the address (if any) configured in `/opt/mridb/conf/application-site.conf`
 
 ## System administration
 
 The following actions should be performed by the local computing service:
 
- - Backup
+- Backup
   - VM (all application code and configuration)
   - Database (PostgreSQL files)
   - Images (storage system)
- - Operating system updates
- - Monitoring of disk usage, NFS status, and the MRIdb, JBoss and PostgreSQL OS processes using Nagios or equivalent
- - Stopping and restarting the application e.g. during file system maintenance
+- Operating system updates
+- Monitoring of disk usage, NFS status, and the MRIdb, JBoss and PostgreSQL OS processes using Nagios or equivalent
+- Stopping and restarting the application e.g. during file system maintenance
 
 It should not be necessary to inspect the database, but this can be achieved by running `PGUSER=postgres psql pacsdb`
 
@@ -119,10 +119,10 @@ It should not be necessary to inspect the database, but this can be achieved by 
 
 MRIdb users with the ‘Administrator’ role are able to perform the following tasks using the normal web interface:
 
- - User role management (i.e. creating other Administrators)
- - Updates to the FAQ on the Help page
- - Project renaming and removal of unused projects
- - Viewing of the Audit log’ of user actions (currently login, download, export and patient-project assignments)
+- User role management (i.e. creating other Administrators)
+- Updates to the FAQ on the Help page
+- Project renaming and removal of unused projects
+- Viewing of the Audit log’ of user actions (currently login, download, export and patient-project assignments)
 
 There are three roles in the system: Administrator, Researcher and Visitor. The latter can only view anonymised patient records. Note that user records are created the first time a user logs in (meaning that a user who has never logged in cannot be made an Administrator).
 
@@ -138,8 +138,8 @@ MRIdb only permits download of anonymised data, and allows passwords to be set f
 
 The following firewall rules should be applied: 
 
- - Port 80 (web) and port 8080 (WADO) should be open to all hosts
- - Port 11112 should be open to scanners only
+- Port 80 (web) and port 8080 (WADO) should be open to all hosts
+- Port 11112 should be open to scanners only
 
 Port 11112 is sensitive as it allows unrestricted DICOM query access to the entire archive. Port 8080 is required to be open for WADO (particularly Weasis) functionality. Authenticated administrative services (JBOSS JMX Console and the DCM4CHEE Archive Administration interface) are also serviced using this port so it is very important that the JBOSS admin credentials are changed from their default values (see ‘Configuration files’ above).
 
@@ -192,16 +192,16 @@ The script uses dcm4che’s dcmsnd command. The output from this command is dire
 
 The contents of the mridb-deps.tar package are:
 
- - dcm4che-2.0.28-bin.zip [source](http://sourceforge.net/projects/dcm4che/files/dcm4che2/)
- - dcm4chee-2.17.3-psql.zip [source](http://sourceforge.net/projects/dcm4che/files/dcm4chee/)
- - dcm4chee-attribute-filter.patch
- - dcm4chee_init_redhat.patch
- - dcmtk-3.6.0-linux-i686-static.tar.bz2 [source](http://dicom.offis.de/dcmtk.php.en)
- - ISD_dicom_tool.zip (07/2012)
- - jai_imageio-1_1-lib-linux-amd64.tar.gz [source](http://download.java.net/media/jai-imageio/builds/release/)
- - jboss-4.2.3.GA-jdk6.zip [source](http://www.jboss.org/jbossas/downloads/)
- - lx64.zip (6/2013) [source](http://www.nitrc.org/frs/?group_id=152)
- - play-1.2.x.zip (patched)
- - weasis-pacs-connector.war (4.0.0) [source](http://sourceforge.net/projects/dcm4che/files/Weasis/weasis-pacs-connector/)
- - weasis.war (1.2.8) [source](http://sourceforge.net/projects/dcm4che/files/Weasis/)
- - xmedcon-0.13.0.tar.gz [source](http://xmedcon.sourceforge.net/Main/Download)
+- dcm4che-2.0.28-bin.zip [source](http://sourceforge.net/projects/dcm4che/files/dcm4che2/)
+- dcm4chee-2.17.3-psql.zip [source](http://sourceforge.net/projects/dcm4che/files/dcm4chee/)
+- dcm4chee-attribute-filter.patch
+- dcm4chee_init_redhat.patch
+- dcmtk-3.6.0-linux-i686-static.tar.bz2 [source](http://dicom.offis.de/dcmtk.php.en)
+- ISD_dicom_tool.zip (07/2012)
+- jai_imageio-1_1-lib-linux-amd64.tar.gz [source](http://download.java.net/media/jai-imageio/builds/release/)
+- jboss-4.2.3.GA-jdk6.zip [source](http://www.jboss.org/jbossas/downloads/)
+- lx64.zip (6/2013) [source](http://www.nitrc.org/frs/?group_id=152)
+- play-1.2.x.zip (patched)
+- weasis-pacs-connector.war (4.0.0) [source](http://sourceforge.net/projects/dcm4che/files/Weasis/weasis-pacs-connector/)
+- weasis.war (1.2.8) [source](http://sourceforge.net/projects/dcm4che/files/Weasis/)
+- xmedcon-0.13.0.tar.gz [source](http://xmedcon.sourceforge.net/Main/Download)
