@@ -20,7 +20,7 @@ A virtual appliance in OVF format (generated using VirtualBox 4.3.6) is availabl
 
 The mri1 user is an administrator and can create other users.
 
-**Important**: for security purposes the passwords of the mri1 (MRIdb) and root (OS) users should be changed and any keys in /root/.ssh/authorized_keys removed before using the VM with real images
+**Important**: for security purposes the passwords of the mri1 (MRIdb) and root (OS) users should be changed and any keys in `/root/.ssh/authorized_keys` removed before using the VM with real images
 
 A standalone (non-virtualised) MRIdb setup is recommended for production use (see 'Installation' below).
 
