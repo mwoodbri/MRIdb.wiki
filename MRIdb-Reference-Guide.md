@@ -10,7 +10,7 @@ Access to the source code and other information is available at the [MRIdb home 
 
 A virtual appliance in OVF format (generated using VirtualBox 4.3.6) is available from the MRdb home page. It uses ports 8080 (dcm4chee-web), 11112 (dcm4chee-dicom), 2222 (ssh) and 9000 (mridb). The root (operating system) password is “password”. No further configuration is necessary unless you require LDAP authentication.
 
-Please note the the VM typically lags behind MRIdb releases. Please consider building your own VM using the installation script below in order to trial the latest version.
+Please note the the VM typically lags behind MRIdb releases. Please consider building your own VM using the [installation script below](#Installation) in order to trial the latest version.
 
 ### Getting started with the MRIdb virtual machine:
 
